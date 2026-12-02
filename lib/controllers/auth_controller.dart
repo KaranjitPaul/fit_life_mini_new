@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../routes/app_routes.dart';
+
 class AuthController extends GetxController {
-  // Text fields
+  // Text controllers
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
@@ -14,38 +16,52 @@ class AuthController extends GetxController {
   // Reactive states
   final isPasswordVisible = false.obs;
   final isConfirmPasswordVisible = false.obs;
+
   final isGuest = false.obs;
   final isLoggedIn = false.obs;
 
   // Password visibility
   void togglePasswordVisibility() {
-    isPasswordVisible.value = !isPasswordVisible.value;
+    isPasswordVisible.toggle();
   }
 
   void toggleConfirmPasswordVisibility() {
-    isConfirmPasswordVisible.value =
-        !isConfirmPasswordVisible.value;
+    isConfirmPasswordVisible.toggle();
   }
 
   // Login
   void login() {
-    if (loginFormKey.currentState!.validate()) {
-      // SQLite authentication will be implemented later.
-    }
+    if (!loginFormKey.currentState!.validate()) return;
+
+    // TODO: Authenticate user using SQLite.
   }
 
   // Signup
   void signup() {
-    if (signupFormKey.currentState!.validate()) {
-      // User registration will be implemented later.
-    }
+    if (!signupFormKey.currentState!.validate()) return;
+
+    // TODO: Register user using SQLite.
   }
 
   // Guest access
   void continueAsGuest() {
     isGuest.value = true;
+    isLoggedIn.value = false;
 
-    // Dashboard navigation will be connected later.
+    Get.offAllNamed(AppRoutes.home);
+  }
+
+  // Reset authentication state
+  void resetAuthState() {
+    isGuest.value = false;
+    isLoggedIn.value = false;
+
+    emailController.clear();
+    passwordController.clear();
+    confirmPasswordController.clear();
+
+    isPasswordVisible.value = false;
+    isConfirmPasswordVisible.value = false;
   }
 
   @override
