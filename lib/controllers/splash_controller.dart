@@ -8,7 +8,7 @@ class SplashController extends GetxController {
   Timer? _timer;
   @override
   void onReady() {
-    _timer = Timer(Duration(seconds: 2), () {
+      _timer = Timer(Duration(seconds: 2), () {
       Get.offNamed(AppRoutes.onboarding);
     });
     super.onReady();

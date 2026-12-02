@@ -1,3 +1,4 @@
+import 'package:fit_life_mini_new/views/login_screen.dart';
 import 'package:get/get.dart';
 import 'package:fit_life_mini_new/routes/app_routes.dart';
 
@@ -8,5 +9,6 @@ class AppPages {
   static final pages = [
     GetPage(name: AppRoutes.splash, page: (() => SplashScreen())),
     GetPage(name: AppRoutes.onboarding, page: (() => OnboardingScreen())),
+    GetPage(name: AppRoutes.login, page: (() => LoginScreen())),
   ];
 }
