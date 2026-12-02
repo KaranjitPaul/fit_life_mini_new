@@ -1,0 +1,12 @@
+class AppRoutes {
+  static const splash = '/splash';
+  static const onboarding = '/onboarding';
+  static const login = '/login';
+  static const signup = '/signup';
+  static const guest = '/guest';
+
+  static const home = '/home';
+  
+  static const workoutForm = '/workout-form';
+  static const reminderForm = '/reminder-form';
+}

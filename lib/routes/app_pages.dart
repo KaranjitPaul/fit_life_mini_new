@@ -1,0 +1,12 @@
+import 'package:get/get.dart';
+import 'package:fit_life_mini_new/routes/app_routes.dart';
+
+import 'package:fit_life_mini_new/views/onboarding_screen.dart';
+import 'package:fit_life_mini_new/views/splash_screen.dart';
+
+class AppPages {
+  static final pages = [
+    GetPage(name: AppRoutes.splash, page: (() => SplashScreen())),
+    GetPage(name: AppRoutes.onboarding, page: (() => OnboardingScreen())),
+  ];
+}
